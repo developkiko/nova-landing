@@ -1,8 +1,10 @@
 # NOVA — Intelligence, given form
 
-A one-page particle universe: a single cloud of ~90,000 GPU particles becomes an orb, a DNA
-strand, a landscape, a black hole and a galaxy as you scroll. Built with Next.js (App Router),
-TypeScript, Tailwind CSS v4, three.js, GSAP ScrollTrigger and Lenis.
+A one-page particle universe, themed for molecular hydrogen: a single cloud of ~90,000 GPU
+particles becomes an atom, a drop of water, a mountain lake, a column of rising bubbles, a
+whirlpool and a partner globe as you scroll — with electrons running the atom's orbits and a
+drift of bubbles in front of everything. Built with Next.js (App Router), TypeScript, Tailwind
+CSS v4, three.js, GSAP ScrollTrigger and Lenis.
 
 Rebuilt as a source project from the compiled demo in `www/` (see "Provenance" below).
 
@@ -34,7 +36,7 @@ Node 20+ and npm. Nothing is fetched from the network at build time — the font
 | `src/app/page.tsx` | The page: loader, smooth scroll, nav, particle engine, chapters, finale. |
 | `src/app/layout.tsx` | Metadata, font preloads. |
 | `src/app/globals.css` | Tailwind entry, self-hosted fonts, theme tokens, the two base rules. |
-| `src/components/nova/engine.tsx` | The particle universe: formations, camera path, shaders, scroll → morph. |
+| `src/components/nova/engine.tsx` | The particle universe: formations, camera path, shaders, the electron and bubble side scenes, scroll → morph. |
 | `src/components/nova/chapters.tsx` | The five chapters: headline word-splitting, rise/fade animations. |
 | `src/components/nova/chrome.tsx` | Loader curtain, Lenis smooth scroll, nav, finale + footer. |
 | `public/fonts/` | Inter and Instrument Serif (both SIL Open Font License), every subset. |
@@ -43,8 +45,17 @@ Node 20+ and npm. Nothing is fetched from the network at build time — the font
 
 Headline accents are marked with asterisks — `"Proof, written into our *DNA*"` — and render as
 the serif-italic gradient word. Chapters are tied to particle formations by their order in
-`page.tsx` markup: hero = orb, results = DNA helix, growth = terrain, gravity = vortex,
-ecosystem = galaxy. The engine reads `[data-chapter]` sections in DOM order, so keep the order.
+`page.tsx` markup: hero = atom, results = lake, growth = column of bubbles (the plume), gravity =
+whirlpool, ecosystem = globe. The engine reads `[data-chapter]` sections in DOM order, so keep
+the order. Between the hero and the first chapter the cloud passes through a sixth shape, the
+drop, which owns no chapter. The words are still the template's: they speak of DNA and galaxies
+that are no longer behind them.
+
+### Palette
+
+The particles, the accent words and the loader all follow the label: deep blue into ice on a
+navy void. In the engine the two ends are `uDeep` and `uIce`; elsewhere they are the
+cyan-to-periwinkle gradients (`#6fe8ff` … `#7f9dff`) in `chapters.tsx` and `chrome.tsx`.
 
 ### Fonts
 
@@ -78,3 +89,24 @@ Two defects of the original are fixed here:
   left at the origin — inside the sphere — instead of on the first keyframe.
 - `THREE.Clock`, which three.js now flags as deprecated on every load, is replaced by
   `THREE.Timer`; the motion is the same.
+
+## Hydrogen re-theme
+
+The original formations (orb → pinch → DNA helix → terrain → black hole → galaxy) and its
+orange-and-blue palette were replaced wholesale. What was not touched is the engine's
+architecture: one cloud, a pair of position attributes, the per-particle staggered morph, a
+camera keyframe per formation. So the page no longer matches `www/` element for element — the
+accent gradients differ — and `DESIGN.md` describes the shapes that are gone.
+
+What the re-theme added:
+
+- Each formation's own life — the nucleus's ripple, the lake's waves, the column's rise — is
+  gated per particle by how far that particle has arrived (`hereA` / `hereB` in the vertex
+  shader), so it exists only where the formation is and unwinds by itself during a morph.
+- Two small side scenes: the electrons that run the atom's orbits (and kindle the beads they
+  pass), and a drift of bubbles that live in camera space so the camera path never leaves them
+  behind.
+- On a portrait screen the camera backs off (`fit`), so the formations still reach across it.
+
+A few numbers are shared between TypeScript and GLSL. They are interpolated into the shader
+(`WATER`, `OUTLET`), never written twice.

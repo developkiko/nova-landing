@@ -35,7 +35,7 @@ function Headline({ text, as: Tag = "h2", className = "" }: { text: string; as?:
 }
 
 function words(text: string, accent = false) {
-  const cls = accent ? " bg-gradient-to-r from-[#ff8a6b] to-[#7f9dff] bg-clip-text text-transparent" : "";
+  const cls = accent ? " bg-gradient-to-r from-[#6fe8ff] to-[#7f9dff] bg-clip-text text-transparent" : "";
   return text.split(/(\s+)/).map((w, i) =>
     /\s/.test(w) ? (
       <span key={i}> </span>
@@ -143,7 +143,7 @@ export function Chapters() {
                   style={{ transform: `perspective(1200px) rotateY(${-((i - 1) * 6)}deg)` }}
                 >
                   <div className="text-[10px] uppercase tracking-[0.25em] text-white/40">{s.label}</div>
-                  <div className="mt-2 bg-gradient-to-r from-[#ff8a6b] via-white to-[#7f9dff] bg-clip-text font-nova text-4xl font-medium text-transparent md:mt-3 md:text-5xl">
+                  <div className="mt-2 bg-gradient-to-r from-[#6fe8ff] via-white to-[#7f9dff] bg-clip-text font-nova text-4xl font-medium text-transparent md:mt-3 md:text-5xl">
                     {s.value}
                   </div>
                   <p className="mt-2 text-[12px] leading-relaxed text-white/50 md:mt-3 md:text-[12.5px]">{s.note}</p>

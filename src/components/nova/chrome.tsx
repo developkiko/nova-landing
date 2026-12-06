@@ -45,7 +45,7 @@ export function Loader() {
           {BRAND.name}
         </span>
         <div className="mx-auto mt-4 h-px w-24 overflow-hidden bg-white/10">
-          <div className="h-full w-full origin-left animate-[loadbar_1.2s_ease-in-out_forwards] bg-gradient-to-r from-[#ff5a3c] to-[#3f6dff]" />
+          <div className="h-full w-full origin-left animate-[loadbar_1.2s_ease-in-out_forwards] bg-gradient-to-r from-[#3f6dff] to-[#6fe8ff]" />
         </div>
       </div>
     </div>
@@ -68,7 +68,7 @@ export function Nav() {
             <path d="M6 0l1.6 4.4L12 6 7.6 7.6 6 12 4.4 7.6 0 6l4.4-1.6L6 0z" fill="url(#nv)" />
             <defs>
               <linearGradient id="nv" x1="0" y1="0" x2="12" y2="12">
-                <stop stopColor="#ff5a3c" /><stop offset="1" stopColor="#3f6dff" />
+                <stop stopColor="#3f6dff" /><stop offset="1" stopColor="#6fe8ff" />
               </linearGradient>
             </defs>
           </svg>

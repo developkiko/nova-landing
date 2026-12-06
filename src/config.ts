@@ -2,9 +2,9 @@
  * NOVA — all copy and brand tokens in one place.
  *
  * The page is one continuous particle universe: a single cloud of
- * ~90,000 GPU particles re-forms itself as you scroll — orb → collapse →
- * DNA helix → terrain → vortex → galaxy. Edit the copy here; the motion
- * lives in components/nova/engine.tsx.
+ * ~90,000 GPU particles re-forms itself as you scroll — atom → drop →
+ * lake → plume → whirl → globe. Edit the copy here; the motion lives in
+ * components/nova/engine.tsx.
  */
 
 export const BRAND = {
